@@ -51,4 +51,25 @@ app.use(req, res, next) => {
      .delete((req, res) => {
       // Delete user with id
       return res.json({status: "Pending"});
-     })
+     });
+
+     app.post("/api/users", (req, res) => {
+      const body = req.body;
+      if(
+        !body.first_name || 
+        !body.last_name || 
+        !body.email ||
+        !body.gender ||
+        !body.job_title
+      ) {
+        return res.status(400).json({error: "All fields are required"});
+      }
+      users.push({...body, id: users.length + 1});
+      fs.writeFile("./MOCK_DATA.jsoin", JSON.stringify(users), (err, data) => {
+        return res.status(201).json({status: "Sucess", id:users.length})
+      });
+    });
+
+    app.listen(PORT, () => console.log(`Serever Started at PORT:${PORT}`));
+      
+     }
