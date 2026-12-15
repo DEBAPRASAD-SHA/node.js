@@ -15,7 +15,6 @@ app.use(req, res, next) => {
     }
   )
 };
-{
 
   //Routes                                                                                                                                                                                                                                                                                                       
     app.get("/users", (req, res) => {                                           
@@ -39,9 +38,17 @@ app.use(req, res, next) => {
     .route("/api/users/:id")                                                       
     .get((req, res) => {                                                           
       const id = Number(req.params.id);                                            
-      const user = users.find((user) => user.id === id);                           
+      const user = users.find((user) => user.id === id); 
+      if(!user) return res.status(404).json({error: "user not found"});                          
       return res.json(user);                                                       
     })                                                              
     
-     .patch((req, res) => {      
-      res.setHeader("X-myName", "debaprasad");                                                                               
+     .patch((req, res) => {   
+      // Edit user with id 
+      return res.json({status: "Pending"});
+     })
+     
+     .delete((req, res) => {
+      // Delete user with id
+      return res.json({status: "Pending"});
+     })
