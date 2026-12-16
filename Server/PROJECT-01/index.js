@@ -2,7 +2,6 @@ const express = require("express");
 const fs = require("fs");
 const mongoose = require("mongoose");
 
-const users = require("./MOCK_DATA.json");
 
 const app = express();
 const PORT = 8000;
@@ -32,26 +31,37 @@ const userSchema = new mongoose.Schema({
   gender: {
     type: String,
   },
+}, {
+  timestamps: true,
 });
 
 const User = mongoose.model("User", userSchema);
 
 //Middleware - plugin
+
 app.use(express.urlencoded({ extended: false }));
-app.use(req, res, next) => {
-  fs.appendFile(
-    "log.txt",
-    `\n${Date.now()}:${req.method}: ${req.path}\n`,
-    (err, data) => {next();
-    }
-  )
-};
+
+app.use((req, res, next) => {
+    fs.appendFile(
+        "log.txt",
+        `\n${Date.now()}: ${req.method}: ${req.path}\n`,
+        (err) => {
+            if (err) {
+                console.log("Error writing log:", err);
+                return next(err);
+            }
+
+            next();
+        }
+    );
+});
 
   //Routes                                                                                                                                                                                                                                                                                                       
-    app.get("/users", (req, res) => {                                           
+    app.get("/users", async (req, res) => { 
+      const allDbUsers = await User.find({});
   const html = `                                                                
     <ul>                                                                        
-        ${users.map((user) => `<li>${user.first_name} </li>`).join("")}         
+        ${allDbUsers.map((user) => `<li>${user.firstNname} - ${user.email}</li>`).join("")}         
     </ul>                                                                       
     `;                                                                          
   res.send(html);                                                               
@@ -59,10 +69,12 @@ app.use(req, res, next) => {
 
 //REST  API                                                                     
 
-    app.get("/api/users", (req, res) => {                                                                 
+    app.get("/api/users", async (req, res) => {  
+      const allDbUsers = await User.find({});
+      
       res.setHeader("X-myName", "debaprasad"); 
       // Always add X to custom headers                                        
-      return res.json(users);                                                        
+      return res.json(allDbUsers);                                                        
     });                                                                              
 
     app                                                                              
@@ -84,23 +96,56 @@ app.use(req, res, next) => {
       return res.json({status: "Pending"});
      });
 
-     app.post("/api/users", (req, res) => {
-      const body = req.body;
-      if(
-        !body.first_name || 
-        !body.last_name || 
-        !body.email ||
-        !body.gender ||
-        !body.job_title
-      ) {
-        return res.status(400).json({error: "All fields are required"});
-      }
-      users.push({...body, id: users.length + 1});
-      fs.writeFile("./MOCK_DATA.jsoin", JSON.stringify(users), (err, data) => {
-        return res.status(201).json({status: "Sucess", id:users.length})
-      });
-    });
+app.post("/api/users", async (req, res) => {
+    try {
+        const body = req.body;
 
-    app.listen(PORT, () => console.log(`Serever Started at PORT:${PORT}`));
-      
-     }
+        if (
+            !body.first_name ||
+            !body.last_name ||
+            !body.email ||
+            !body.gender ||
+            !body.job_title
+        ) {
+            return res.status(400).json({
+                error: "All fields are required"
+            });
+        }
+
+        const result = await User.create({
+            first_name: body.first_name,
+            last_name: body.last_name,
+            email: body.email,
+            gender: body.gender,
+            job_title: body.job_title
+        });
+
+        
+
+        return res.status(201).json({
+            msg: "Success"
+        });
+
+    } catch (error) {
+        console.log(error);
+
+        return res.status(500).json({
+            error: error.message
+        });
+    }
+});
+
+
+    // MongoDB Connection and Server Start
+
+    mongoose.connect("mongodb://localhost:27017/express-mongoose")
+    .then(() => {
+        console.log("MongoDB Connected");
+
+        app.listen(PORT, () => {
+            console.log(`Server Started at PORT: ${PORT}`);
+        });
+    })
+    .catch(err => {
+        console.log("Mongo Error:", err);
+    }); 

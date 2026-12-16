@@ -18,3 +18,30 @@
 1794416112518: ::1: POST: /api/users
 1794416460673: ::1: POST: /api/users
 1794416503563: ::1: POST: /api/users
+1797417177865: POST: /api/users
+
+1797429926004: POST: /api/users
+
+1797430345726: GET: /users
+
+1797430346135: GET: /favicon.ico
+
+1797430708655: GET: /users
+
+1797430741872: POST: /api/users
+
+1797430766206: GET: /users
+
+1797430922456: GET: /users
+
+1797430934608: GET: /api/users
+
+1797430990971: GET: /api/users
+
+1797431000729: GET: /users
+
+1797431012011: GET: /users
+
+1797431023058: GET: /api/users
+
+1797431130124: GET: /api/users
