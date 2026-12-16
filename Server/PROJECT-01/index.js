@@ -1,9 +1,40 @@
 const express = require("express");
 const fs = require("fs");
+const mongoose = require("mongoose");
+
 const users = require("./MOCK_DATA.json");
 
 const app = express();
 const PORT = 8000;
+
+//Connection
+mongoose.connect("mongodb://localhost:27017/express-mongoose",)
+  .then(() => console.log("MongoDB Connected"))
+  .catch(err => console.log("Mongo Error", err));
+
+//Schema
+const userSchema = new mongoose.Schema({
+  first_name: {
+    type: String,
+    required: true,
+  },
+  last_name: {
+    type: String,
+  },
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+  job_title: {
+    type: String,
+  },
+  gender: {
+    type: String,
+  },
+});
+
+const User = mongoose.model("User", userSchema);
 
 //Middleware - plugin
 app.use(express.urlencoded({ extended: false }));
