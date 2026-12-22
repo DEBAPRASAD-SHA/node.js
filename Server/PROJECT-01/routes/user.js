@@ -5,14 +5,9 @@ const {handleGetAllUsers, handleGetUserById, handleUpdateUserById, handleDeleteU
 const router = express.Router();
 
 // GET - All users
-router.get("/", handleGetAllUsers);
-  try {
-    const allDbUsers = await User.find({});
-    return res.json(allDbUsers);
-  } catch (error) {
-    return res.status(500).json({ error: error.message });
-  }
-});
+router.route("/") 
+.get(handleGetAllUsers).post(handleCreateNewUser);
+
 
 // GET, PATCH, DELETE - Single user
 router
@@ -21,7 +16,5 @@ router
   .patch(handleUpdateUserById);
   .delete(handleDeleteUserById) 
 
-// POST - Create user
-router.post("/", handleCreateNewUser);
 
 module.exports = router;
