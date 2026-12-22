@@ -1,6 +1,6 @@
 const express = require("express");
 
-const {handleGetAllUsers, GetUserById} = require("../controllers/user");
+const {handleGetAllUsers, handleGetUserById, handleUpdateUserById, handleDeleteUserById} = require("../controllers/user");
 
 const router = express.Router();
 
@@ -17,45 +17,12 @@ router.get("/", handleGetAllUsers);
 // GET, PATCH, DELETE - Single user
 router.route("/:id")
 
-  .get(getUserById);
+  .get(handleGetUserById);
+  .patch(handleUpdateUserById);
 
-  .patch(async (req, res) => {
-    try {
-      const user = await User.findByIdAndUpdate(
-        req.params.id,
-        req.body,
-        { lastName: "changed" }
-      );
+  .delete(handleDeleteUserById) 
 
-      if (!user) {
-        return res.status(404).json({ error: "User not found" });
-      }
 
-      return res.json({
-        status: "Success",
-        updatedUser: user
-      });
-    } catch (error) {
-      return res.status(500).json({ error: error.message });
-    }
-  })
-
-  .delete(async (req, res) => {
-    try {
-      const user = await User.findByIdAndDelete(req.params.id);
-
-      if (!user) {
-        return res.status(404).json({ error: "User not found" });
-      }
-
-      return res.json({
-        status: "Success",
-        message: "User deleted successfully"
-      });
-    } catch (error) {
-      return res.status(500).json({ error: error.message });
-    }
-  });
 
 // POST - Create user
 router.post("/", async (req, res) => {
