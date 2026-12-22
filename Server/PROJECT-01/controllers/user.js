@@ -13,7 +13,7 @@ async function handleGetAllUsers(req, res) {
 
     async function handleUpdateUserById(req, res){
         await User.findIdAndUpdate(req.params.id, {lastName: "Changed"}
-            return  res.json({status: "Sucess"});
+            return  res.json({status: "Sucess"});   
     }
 
     async function handleDeleteUserById(req, res){                     
@@ -21,9 +21,39 @@ async function handleGetAllUsers(req, res) {
             return  res.json({status: "Sucess"});                      
     }                                                                  
 
+    async function handleCreateNewUser(req, res){
+const body = req.body;           
+if (                             
+  !body.firstName ||             
+  !body.lastName ||              
+  !body.email ||                 
+  !body.gender ||                
+  !body.jobTitle                 
+) {                              
+  return res.status(400).json({  
+    error: "All fields are required"
+  });                            
+}                                
+const result = await User.create(
+  firstName: body.firstName,
+  lastName: body.lastName,  
+  email: body.email,        
+  gender: body.gender,       
+  jobTitle: body.jobTitle    
+});                          
+return res.status(201).json({    
+  msg: "Success",                
+  user: result                   
+});                              
+catch (error) {                  
+return res.status(500).json({    
+  error: error.message , id: result._id});            
+});                              
+    }
 
      module.exports = { handleGetAllUsers,
         handleGetUserById,
         handleUpdateUserById,
-        handleDeleteUserById
+        handleDeleteUserById,
+        handleCreateNewUser
       };
