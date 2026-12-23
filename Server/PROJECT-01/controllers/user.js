@@ -6,14 +6,14 @@ async function handleGetAllUsers(req, res) {
 } 
 
     async function HandleGetUserById(req, res){
-        const user = await  USer.findById(req.params.id);
+        const user = await User.findById(req.params.id);
         if(!user)return res.status(404).json({error: "User not found"});
         return res.json(user);
     }
 
     async function handleUpdateUserById(req, res){
         await User.findIdAndUpdate(req.params.id, {lastName: "Changed"}
-            return  res.json({status: "Sucess"});   
+            return res.json({status: "Sucess"});   
     }
 
     async function handleDeleteUserById(req, res){                     
@@ -39,7 +39,7 @@ const result = await User.create(
   lastName: body.lastName,  
   email: body.email,        
   gender: body.gender,       
-  jobTitle: body.jobTitle    
+  jobTitle: body.jobTitle,
 });                          
 return res.status(201).json({    
   msg: "Success",                
@@ -48,8 +48,8 @@ return res.status(201).json({
 catch (error) {                  
 return res.status(500).json({    
   error: error.message , id: result._id});            
-});                              
-    }
+});                    
+
 
      module.exports = { handleGetAllUsers,
         handleGetUserById,
