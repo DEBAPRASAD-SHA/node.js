@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+
 const urlSchema  =  new mongoose.Schema({
     shortId: {
         type: String,
@@ -13,3 +14,7 @@ const urlSchema  =  new mongoose.Schema({
 },
  {timestamps: true}
 );
+
+const URL = mongoose.model('url', urlSchema);
+
+module.exports = URL;
