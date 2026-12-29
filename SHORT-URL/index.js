@@ -19,7 +19,9 @@ app.use(express.json());
 
 app.get('/test', async (req, res) => {
     const allUrls = await URL.find({});
-    return res.end
+    return res.render('home', {
+        urls:allUrls,
+    });
 });
 
 
