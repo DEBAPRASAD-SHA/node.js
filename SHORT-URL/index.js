@@ -16,13 +16,12 @@ app.set("view engine", "ejs");
 app.set("views", path.resolve("./views"));
 
 app.use(express.json());
-app.
+app.use(express.urlencoded({extended: false}));
 
+app.use("/url", urlRoute);
+app.use("/", staticRoute);
 
-app.use('/url', urlRoute);
-app.use('/', staticRoute);
-
-app.get('/url/:shortId', async (req, res) => {
+app.get("/url/:shortId", async (req, res) => {
 const shortId = req.params.shortId;
 const entry = await URL.findOneAndUpdate({
     shortId,
@@ -39,6 +38,6 @@ res.redirect(entry.redirectURL);
 app.listen(PORT, () => {
     console.log(`Server started at PORT: ${PORT}`);
 
-})
+});
 
 
